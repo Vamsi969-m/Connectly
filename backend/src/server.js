@@ -68,6 +68,21 @@ app.get("/api/health", (req, res) => {
     });
 });
 
+app.get("/api/email-status", (req, res) => {
+  const { isBrevoConfigured, isSmtpConfigured } = require("./config/email");
+  const provider = isBrevoConfigured()
+    ? "brevo"
+    : isSmtpConfigured()
+      ? "smtp"
+      : null;
+
+  res.status(provider ? 200 : 503).json({
+    success: Boolean(provider),
+    configured: Boolean(provider),
+    provider,
+  });
+});
+
 app.use("/api/auth", authRoutes);
 
 app.use("/api/users", userRoutes);
