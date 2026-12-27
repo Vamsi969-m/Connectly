@@ -27,6 +27,14 @@ const getEmailConfig = () => {
 
 const isSmtpConfigured = () => {
   const { user, pass } = getEmailConfig();
+  const isRender = clean(process.env.RENDER).toLowerCase() === "true";
+  const smtpAllowedOnRender =
+    clean(process.env.ALLOW_RENDER_SMTP).toLowerCase() === "true";
+
+  if (isRender && !smtpAllowedOnRender) {
+    return false;
+  }
+
   return Boolean(
     user &&
       pass &&

@@ -68,7 +68,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-app.get("/api/email-status", (req, res) => {
+app.get("/api/email-status", async (req, res) => {
   const { isBrevoConfigured, isSmtpConfigured } = require("./config/email");
   const provider = isBrevoConfigured()
     ? "brevo"
@@ -76,9 +76,33 @@ app.get("/api/email-status", (req, res) => {
       ? "smtp"
       : null;
 
-  res.status(provider ? 200 : 503).json({
-    success: Boolean(provider),
-    configured: Boolean(provider),
+  if (!provider) {
+    return res.status(503).json({
+      success: false,
+      configured: false,
+      provider: null,
+      message:
+        "Configure BREVO_API_KEY and EMAIL_USER with a verified Brevo sender.",
+    });
+  }
+
+  if (provider === "smtp") {
+    const { verifyEmailConnection } = require("./config/email");
+    try {
+      await verifyEmailConnection();
+    } catch (error) {
+      return res.status(503).json({
+        success: false,
+        configured: false,
+        provider: "smtp",
+        message: "SMTP authentication failed.",
+      });
+    }
+  }
+
+  return res.status(200).json({
+    success: true,
+    configured: true,
     provider,
   });
 });

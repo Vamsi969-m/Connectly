@@ -101,10 +101,14 @@ const registerUser = async (req, res) => {
     }
 
     if (!isEmailConfigured()) {
-      console.error("Email service is not configured. Set EMAIL_USER and EMAIL_PASS in backend/.env.");
+      console.error(
+        "Email service is not configured. Configure BREVO_API_KEY and a verified EMAIL_USER sender."
+      );
       return res.status(503).json({
         success: false,
-        message: "Email verification is not available right now. Please try again later.",
+        code: "EMAIL_NOT_CONFIGURED",
+        message:
+          "Email verification is unavailable. Configure Brevo before requesting a verification code.",
       });
     }
 
@@ -305,6 +309,15 @@ const resendOtp = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Please enter a valid email address",
+      });
+    }
+
+    if (!isEmailConfigured()) {
+      return res.status(503).json({
+        success: false,
+        code: "EMAIL_NOT_CONFIGURED",
+        message:
+          "Email verification is unavailable. Configure Brevo before requesting a verification code.",
       });
     }
 
