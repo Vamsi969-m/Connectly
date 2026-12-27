@@ -30,9 +30,9 @@
 | `JWT_SECRET` | long random string |
 | `OTP_SECRET` | long random string (optional, falls back to `JWT_SECRET`) |
 | `CLIENT_URL` | your Vercel URL, for example `https://connectly.vercel.app` |
+| `EMAIL_FROM` | sender, for example `Connectly <you@gmail.com>` |
 | `EMAIL_USER` | Gmail address used as the sender |
-| `EMAIL_PASS` | Gmail App Password (SMTP option) |
-| `EMAIL_FROM` | `Connectly <you@gmail.com>` |
+| `EMAIL_PASS` | Gmail App Password |
 
 Do not set `PORT`. Render sets it.
 
@@ -41,9 +41,6 @@ Do not set `PORT`. Render sets it.
 Use a Google App Password with 2-Step Verification enabled. Set
 `EMAIL_HOST=smtp.gmail.com`, `EMAIL_PORT=465`, `EMAIL_SECURE=true`,
 `EMAIL_USER`, `EMAIL_PASS`, and `EMAIL_FROM`.
-
-Render free web services may block outbound SMTP ports. Use a paid Render
-instance if Gmail SMTP cannot connect through port 465.
 
 `GET https://YOUR-BACKEND.onrender.com/api/health` must return
 `{"success":true,...}`.

@@ -3,14 +3,10 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from "axios";
 
-// VITE_API_URL is the Render backend URL, for example
-// https://connectly-backend.onrender.com. Remove trailing slashes so
-// requests do not contain a double slash.
+// Use the local backend only. Remove trailing slashes so requests do not
+// contain a double slash.
 const rawApiBaseUrl = (
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD
-    ? "https://connectly-5myl.onrender.com"
-    : "http://localhost:5000")
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).trim();
 
 export const API_BASE_URL = rawApiBaseUrl.replace(/\/+$/, "");

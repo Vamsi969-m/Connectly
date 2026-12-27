@@ -32,7 +32,9 @@ const isSmtpConfigured = () => {
   );
 };
 
-const isEmailConfigured = () => isSmtpConfigured();
+const getEmailProvider = () => (isSmtpConfigured() ? "smtp" : null);
+
+const isEmailConfigured = () => Boolean(getEmailProvider());
 
 const getTransporter = () => {
   if (!isSmtpConfigured()) {
@@ -56,10 +58,10 @@ const getTransporter = () => {
 };
 
 const verifyEmailConnection = async () => {
-  if (!isSmtpConfigured()) {
+  const provider = getEmailProvider();
+  if (!provider) {
     return { configured: false };
   }
-
   await getTransporter().verify();
   return { configured: true, provider: "smtp" };
 };
@@ -67,6 +69,7 @@ const verifyEmailConnection = async () => {
 module.exports = {
   getEmailConfig,
   getTransporter,
+  getEmailProvider,
   isSmtpConfigured,
   isEmailConfigured,
   verifyEmailConnection,

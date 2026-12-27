@@ -58,7 +58,8 @@ const issueOtpForUser = async (user) => {
     user.otpLastSentAt = undefined;
     await user.save();
     console.error(
-      `Verification email failed for ${user.email}: ${error.message}`
+      `Verification email failed for ${user.email}: ${error.message}`,
+      error.code || error.responseCode || ""
     );
     throw new Error("EMAIL_SEND_FAILED");
   }
@@ -293,6 +294,7 @@ const verifyEmail = async (req, res) => {
       user: publicUser(user),
     });
   } catch (error) {
+    console.error(`Email verification failed: ${error.message}`);
     return res.status(500).json({
       success: false,
       message: "Unable to verify email. Please try again.",

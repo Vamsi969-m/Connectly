@@ -19,6 +19,7 @@ services:
         generateValue: true
       - key: CLIENT_URL
         sync: false
+      # Gmail SMTP configuration.
       - key: EMAIL_HOST
         value: smtp.gmail.com
       - key: EMAIL_PORT

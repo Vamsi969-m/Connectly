@@ -69,8 +69,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.get("/api/email-status", async (req, res) => {
-  const { isSmtpConfigured } = require("./config/email");
-  const provider = isSmtpConfigured() ? "smtp" : null;
+  const { getEmailProvider, verifyEmailConnection } = require("./config/email");
+  const provider = getEmailProvider();
 
   if (!provider) {
     return res.status(503).json({
@@ -82,18 +82,15 @@ app.get("/api/email-status", async (req, res) => {
     });
   }
 
-  if (provider === "smtp") {
-    const { verifyEmailConnection } = require("./config/email");
-    try {
-      await verifyEmailConnection();
-    } catch (error) {
-      return res.status(503).json({
-        success: false,
-        configured: false,
-        provider: "smtp",
-        message: "SMTP authentication failed.",
-      });
-    }
+  try {
+    await verifyEmailConnection();
+  } catch (error) {
+    return res.status(503).json({
+      success: false,
+      configured: false,
+      provider,
+      message: "Gmail SMTP authentication failed.",
+    });
   }
 
   return res.status(200).json({
@@ -134,7 +131,7 @@ const startServer = async () => {
       console.log("Socket.IO server initialized");
       if (!isEmailConfigured()) {
         console.warn(
-          "Email OTP is disabled: set EMAIL_HOST, EMAIL_USER and EMAIL_PASS in the backend environment"
+          "Email OTP is disabled: set EMAIL_USER and EMAIL_PASS in the backend environment"
         );
         return;
       }
