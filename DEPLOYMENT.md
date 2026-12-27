@@ -33,22 +33,17 @@
 | `EMAIL_USER` | Gmail address used as the sender |
 | `EMAIL_PASS` | Gmail App Password (SMTP option) |
 | `EMAIL_FROM` | `Connectly <you@gmail.com>` |
-| `BREVO_API_KEY` | Brevo API key (HTTPS email option) |
 
 Do not set `PORT`. Render sets it.
 
-### Email on Render free
+### Gmail SMTP
 
-Render **free** web services block outbound ports 25, 465 and 587. Gmail SMTP
-cannot send email from a free Render service.
+Use a Google App Password with 2-Step Verification enabled. Set
+`EMAIL_HOST=smtp.gmail.com`, `EMAIL_PORT=465`, `EMAIL_SECURE=true`,
+`EMAIL_USER`, `EMAIL_PASS`, and `EMAIL_FROM`.
 
-Choose one option:
-
-- **Free:** use the Brevo HTTPS API. Create a free account at
-  https://www.brevo.com, verify `EMAIL_USER` as a sender, create an API key,
-  and set `BREVO_API_KEY`. The backend then sends OTP email over HTTPS.
-- **Paid:** upgrade the Render service to a paid instance. Gmail SMTP on port
-  465 or 587 then works with `EMAIL_USER` and `EMAIL_PASS`.
+Render free web services may block outbound SMTP ports. Use a paid Render
+instance if Gmail SMTP cannot connect through port 465.
 
 `GET https://YOUR-BACKEND.onrender.com/api/health` must return
 `{"success":true,...}`.

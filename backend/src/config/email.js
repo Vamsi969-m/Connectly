@@ -19,9 +19,6 @@ const getEmailConfig = () => {
     user,
     pass,
     from: clean(process.env.EMAIL_FROM) || user,
-    brevoApiKey: clean(process.env.BREVO_API_KEY),
-    brevoApiUrl:
-      clean(process.env.BREVO_API_URL) || "https://api.brevo.com/v3/smtp/email",
   };
 };
 
@@ -32,20 +29,6 @@ const isSmtpConfigured = () => {
       pass &&
       !user.includes("yourgmail") &&
       !pass.includes("your_google")
-  );
-};
-
-// Brevo sends over HTTPS (port 443). Use it on hosts that block SMTP ports,
-// such as Render free web services.
-const isBrevoConfigured = () => {
-  const { brevoApiKey, user } = getEmailConfig();
-  return Boolean(
-    brevoApiKey &&
-      user &&
-      !brevoApiKey.includes("replace") &&
-      !brevoApiKey.includes("your_") &&
-      !user.includes("yourgmail") &&
-      !user.includes("you@")
   );
 };
 
@@ -85,7 +68,6 @@ module.exports = {
   getEmailConfig,
   getTransporter,
   isSmtpConfigured,
-  isBrevoConfigured,
   isEmailConfigured,
   verifyEmailConnection,
 };

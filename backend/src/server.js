@@ -134,15 +134,14 @@ const startServer = async () => {
       console.log("Socket.IO server initialized");
       if (!isEmailConfigured()) {
         console.warn(
-          "Email OTP is disabled: set BREVO_API_KEY, or EMAIL_USER and EMAIL_PASS, in the backend environment"
+          "Email OTP is disabled: set EMAIL_HOST, EMAIL_USER and EMAIL_PASS in the backend environment"
         );
         return;
       }
 
       try {
         const result = await verifyEmailConnection();
-        const provider = result.provider === "brevo" ? "Brevo API" : "SMTP";
-        console.log(`Email service ready (${provider})`);
+        console.log(`Email service ready (${result.provider})`);
       } catch (error) {
         console.error(`Email service connection failed: ${error.message}`);
       }
