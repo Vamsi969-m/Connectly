@@ -27,14 +27,6 @@ const getEmailConfig = () => {
 
 const isSmtpConfigured = () => {
   const { user, pass } = getEmailConfig();
-  const isRender = clean(process.env.RENDER).toLowerCase() === "true";
-  const smtpAllowedOnRender =
-    clean(process.env.ALLOW_RENDER_SMTP).toLowerCase() === "true";
-
-  if (isRender && !smtpAllowedOnRender) {
-    return false;
-  }
-
   return Boolean(
     user &&
       pass &&
@@ -57,7 +49,7 @@ const isBrevoConfigured = () => {
   );
 };
 
-const isEmailConfigured = () => isBrevoConfigured() || isSmtpConfigured();
+const isEmailConfigured = () => isSmtpConfigured();
 
 const getTransporter = () => {
   if (!isSmtpConfigured()) {
@@ -81,10 +73,6 @@ const getTransporter = () => {
 };
 
 const verifyEmailConnection = async () => {
-  if (isBrevoConfigured()) {
-    return { configured: true, provider: "brevo" };
-  }
-
   if (!isSmtpConfigured()) {
     return { configured: false };
   }

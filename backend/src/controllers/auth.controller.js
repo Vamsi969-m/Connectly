@@ -102,13 +102,13 @@ const registerUser = async (req, res) => {
 
     if (!isEmailConfigured()) {
       console.error(
-        "Email service is not configured. Configure BREVO_API_KEY and a verified EMAIL_USER sender."
+        "Email service is not configured. Set EMAIL_USER and EMAIL_PASS for Gmail SMTP."
       );
       return res.status(503).json({
         success: false,
         code: "EMAIL_NOT_CONFIGURED",
         message:
-          "Email verification is unavailable. Configure Brevo before requesting a verification code.",
+          "Email verification is unavailable. Please try again later.",
       });
     }
 
@@ -317,7 +317,7 @@ const resendOtp = async (req, res) => {
         success: false,
         code: "EMAIL_NOT_CONFIGURED",
         message:
-          "Email verification is unavailable. Configure Brevo before requesting a verification code.",
+          "Email verification is unavailable. Please try again later.",
       });
     }
 
