@@ -57,6 +57,7 @@ const finishRequest = (config?: InternalAxiosRequestConfig) => {
 
 const api = axios.create({
   baseURL: `${API_BASE_URL}/api`,
+  timeout: 60000,
   headers: {
     "Content-Type": "application/json",
   },

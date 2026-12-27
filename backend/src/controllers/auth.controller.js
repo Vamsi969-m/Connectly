@@ -50,7 +50,16 @@ const issueOtpForUser = async (user) => {
       expiresInMinutes: Math.round(OTP_TTL_MS / 60000),
     });
   } catch (error) {
-    console.error("Verification email failed:", error.message);
+    // Do not leave an unsent code marked as sent. This also prevents the
+    // resend cooldown from blocking an immediate retry after a provider error.
+    user.otpHash = undefined;
+    user.otpExpiresAt = undefined;
+    user.otpAttempts = 0;
+    user.otpLastSentAt = undefined;
+    await user.save();
+    console.error(
+      `Verification email failed for ${user.email}: ${error.message}`
+    );
     throw new Error("EMAIL_SEND_FAILED");
   }
 };

@@ -39,7 +39,14 @@ const isSmtpConfigured = () => {
 // such as Render free web services.
 const isBrevoConfigured = () => {
   const { brevoApiKey, user } = getEmailConfig();
-  return Boolean(brevoApiKey && user);
+  return Boolean(
+    brevoApiKey &&
+      user &&
+      !brevoApiKey.includes("replace") &&
+      !brevoApiKey.includes("your_") &&
+      !user.includes("yourgmail") &&
+      !user.includes("you@")
+  );
 };
 
 const isEmailConfigured = () => isBrevoConfigured() || isSmtpConfigured();
